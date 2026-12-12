@@ -53,6 +53,19 @@ body::before{
 .work-grid.work-scroll{scrollbar-width:none}
 .work-grid.work-scroll::-webkit-scrollbar{display:none}
 @media(max-width:760px){.work-carousel-controls{align-items:flex-start;flex-direction:column;gap:14px}.work-carousel-actions{width:100%}.gallery-auto{margin-left:auto}.work-carousel-brand svg{width:27px;height:27px}}
+
+/* Sticky navigation that inverts to a light surface after scrolling */
+header{position:sticky;top:0;z-index:1000;background:#000;border-bottom:1px solid var(--line);transition:background .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease}
+header.nav-scrolled{background:#f7f5f3;color:#090909;border-bottom-color:#dedbd8;box-shadow:0 8px 24px #0002}
+header.nav-scrolled .nav a{color:#111}
+header.nav-scrolled .nav a:hover{color:var(--lime)}
+header.nav-scrolled .nav .contact-link{border-color:#222}
+header.nav-scrolled .skull-logo{color:var(--lime)}
+header.nav-scrolled .skull-wordmark{color:#111}
+header.nav-scrolled .nav .contact-link:hover{border-color:var(--lime);color:var(--lime)}
+.work-carousel-brand{display:none!important}
+.work-carousel-actions{justify-content:flex-end}
+.gallery-auto{display:none!important}
 </style></head>
 <body>
 <header><div class="wrap nav"><nav class="navlinks nav-left"><a href="#work">Work</a><a href="#shortform">Short-form</a><a href="#services">Services</a></nav><a class="skull-logo" href="#top" aria-label="alexwithhiscameras home"><svg viewBox="0 0 90 90" role="img" aria-label="Vintage sailor skull emblem"><path d="M45 5C27 5 13 19 13 37c0 13 7 23 17 29l-3 11h36l-3-11c10-6 17-16 17-29C77 19 63 5 45 5Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 38c2-9 8-13 15-13 6 0 10 3 13 8-6 0-9 4-9 9-3-6-8-8-13-7l-6 3Zm38 0c-2-9-8-13-15-13-6 0-10 3-13 8 6 0 9 4 9 9 3-6 8-8 13-7l6 3Z" fill="currentColor"/><path d="m45 42-6 13h12l-6-13Zm-12 18 7 5h10l7-5M27 73h36M35 80h20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m10 20-7-5m77 5 7-5M9 48H2m86 0h-7" stroke="currentColor" stroke-width="2"/></svg><span class="skull-wordmark">AWHC</span></a><nav class="navlinks nav-right"><a href="https://www.instagram.com/alexwithhiscameras/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.net/@alexwithhiscameras" target="_blank" rel="noopener">Threads ↗</a><a class="contact-link" href="#contact">Let's talk ↗</a></nav></div></header>
@@ -66,11 +79,9 @@ body::before{
 <button class="work-card work-video-card" type="button" data-vimeo-id="1254729807" data-video-title="The Other Art Fair recap"><img class="work-poster" src="https://vumbnail.com/1254729807.jpg" alt="The Other Art Fair recap video thumbnail" loading="lazy"><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>02 / Event · Recap</p><h3>The Other Art Fair</h3></div></button>
 <button class="work-card work-video-card" type="button" data-vimeo-id="1254730146" data-video-title="Gym walkthrough"><img class="work-poster" src="https://vumbnail.com/1254730146.jpg" alt="Gym walkthrough video thumbnail" loading="lazy"><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>03 / Commercial · Walkthrough</p><h3>Gym Walkthrough</h3></div></button>
 </div><div class="work-carousel-controls" aria-label="Video gallery controls">
-  <div class="work-carousel-brand" aria-hidden="true"><svg viewBox="0 0 90 90"><path d="M45 5C27 5 13 19 13 37c0 13 7 23 17 29l-3 11h36l-3-11c10-6 17-16 17-29C77 19 63 5 45 5Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 38c2-9 8-13 15-13 6 0 10 3 13 8-6 0-9 4-9 9-3-6-8-8-13-7l-6 3Zm38 0c-2-9-8-13-15-13-6 0-10 3-13 8 6 0 9 4 9 9 3-6 8-8 13-7l6 3Z" fill="currentColor"/><path d="m45 42-6 13h12l-6-13Zm-12 18 7 5h10l7-5M27 73h36M35 80h20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>SCROLL THE REEL</span></div>
   <div class="work-carousel-actions">
     <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Scroll to previous videos">←</button>
     <button class="gallery-arrow" type="button" data-gallery-next aria-label="Scroll to next videos">→</button>
-    <button class="gallery-auto is-on" type="button" data-gallery-toggle aria-pressed="true"><span class="gallery-auto-dot"></span><span data-gallery-toggle-label>AUTO SCROLL ON</span></button>
   </div>
 </div>
 <div class="work-carousel-progress" aria-hidden="true"><span data-gallery-progress></span></div></div></section>
@@ -194,6 +205,16 @@ document.getElementById('contactForm').addEventListener('submit', function(e){e.
   updateProgress();
   if(!reducedMotion) frame=requestAnimationFrame(tick);
   else {autoOn=false;updateToggle();}
+})();
+
+
+/* Header color inversion follows page scroll. */
+(function(){
+  const header=document.querySelector('header');
+  if(!header) return;
+  const update=()=>header.classList.toggle('nav-scrolled',window.scrollY>24);
+  update();
+  window.addEventListener('scroll',update,{passive:true});
 })();
 
 </script>
