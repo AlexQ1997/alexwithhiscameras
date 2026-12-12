@@ -41,9 +41,9 @@ body::before{
 <main id="top">
 <section class="hero"><div class="wrap"><div class="hero-top"><div class="eyebrow">VIDEO PRODUCTION&nbsp;&nbsp;·&nbsp;&nbsp;PHOTOGRAPHY&nbsp;&nbsp;·&nbsp;&nbsp;EDITING</div><div class="mono availability"><span class="dot"></span> Available for select projects</div></div><h1>VIDEO WITH<br><em>AN EDGE.</em></h1><div class="hero-bottom"><p class="intro">I specialize in short-form and long-form video editing, video production, and photography. I work with businesses of every size to create visuals that make people stop, pay attention, and remember what they saw. The goal is simple: elevate what you already have, give your brand a sharper look and feel, and help you stand out from competitors who are still playing it safe. Based in Austin, Texas — always available for travel.</p><div class="hero-actions"><a class="btn" href="#work">Explore my work ↘</a><a class="btn secondary" href="#contact">Start a project ↗</a></div></div></div></section>
 <section class="section work-section" id="work"><div class="wrap"><div class="section-head"><div><div class="eyebrow">RECENT WORK</div><h2>THE <span>LATEST.</span></h2></div><p class="head-note">A small selection of edits, treatments, and visual experiments. Replace these placeholders with your own video embeds and project stills.</p></div><div class="work-grid">
-<button class="work-card work-video-card" type="button" data-vimeo-id="1254726999" data-video-title="Grimefest recap — Stories that stay with you"><img class="work-poster" src="https://vumbnail.com/1254726999.jpg" alt="Grimefest recap video thumbnail" loading="lazy"><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>01 / Long-form · Storytelling</p><h3>Stories that stay with you</h3></div></button>
-<button class="work-card work-video-card" type="button" data-vimeo-id="1254729807" data-video-title="The Other Art Fair recap"><img class="work-poster" src="https://vumbnail.com/1254729807.jpg" alt="The Other Art Fair recap video thumbnail" loading="lazy"><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>02 / Event · Recap</p><h3>The Other Art Fair</h3></div></button>
-<button class="work-card work-video-card" type="button" data-vimeo-id="1254730146" data-video-title="Gym walkthrough website"><img class="work-poster" src="https://vumbnail.com/1254730146.jpg" alt="Gym walkthrough video thumbnail" loading="lazy"><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>03 / Commercial · Walkthrough</p><h3>Gym Walkthrough</h3></div></button>
+<button class="work-card work-video-card" type="button" data-local-video><video class="work-poster" muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/AlexQ1997/alexwithhiscameras/main/assets/videos/aspen%20colorado-_1.mp4" type="video/mp4"></video><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>01 / Travel · Nature</p><h3>Aspen, Colorado</h3></div></button>
+<button class="work-card work-video-card" type="button" data-local-video><video class="work-poster" muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/AlexQ1997/alexwithhiscameras/main/assets/videos/olympic%20v3.mp4" type="video/mp4"></video><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>02 / Travel · Nature</p><h3>Olympic</h3></div></button>
+<button class="work-card work-video-card" type="button" data-local-video><video class="work-poster" muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/AlexQ1997/alexwithhiscameras/main/assets/videos/mount%20rainier-.mp4" type="video/mp4"></video><span class="work-play" aria-hidden="true">▶</span><span class="work-view-label">PLAY FILM ↗</span><div class="work-overlay"><p>03 / Travel · Nature</p><h3>Mount Rainier</h3></div></button>
 </div><p class="placeholder-note">Portfolio note: These are visual placeholders, not claims of completed client projects. Add your own Vimeo, YouTube, or hosted video links before publishing.</p></div></section>
 
 <section class="section" id="shortform"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / Short-form video</div><h2>BUILT FOR THE<br><span>SCROLL.</span></h2></div><p class="head-note">Short, sharp, high-impact video for Reels, TikTok, Shorts, campaigns, and the moments when your brand needs to grab attention quickly.</p></div><div class="short-grid">
@@ -70,24 +70,20 @@ body::before{
 <div class="field full"><label for="message">Tell me about the project</label><textarea id="message" name="message" placeholder="The footage, the vision, the deadline…" required></textarea></div><button class="btn" type="submit">Send project inquiry ↗</button><div class="form-status" id="formStatus" aria-live="polite"></div></form></div></div></section>
 </main><footer><div class="wrap footer-inner"><a class="logo" href="#top">alexwithhiscameras<span>®</span></a><div class="mono">Editor · Photographer · Videographer&nbsp;&nbsp;·&nbsp;&nbsp;Austin, TX</div><div class="footer-links"><a href="#work">Work</a><a href="#services">Services</a><a href="https://www.instagram.com/alexwithhiscameras/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.net/@alexwithhiscameras" target="_blank" rel="noopener">Threads ↗</a><a href="#contact">Contact ↗</a></div></div></footer>
 <script>
-// Load Vimeo only when a visitor chooses a project thumbnail.
-document.querySelectorAll('.work-video-card[data-vimeo-id]').forEach(function(card){
-  card.addEventListener('click',function(){
-    if(card.classList.contains('is-playing')) return;
-    const id=card.dataset.vimeoId;
-    const title=card.dataset.videoTitle || 'Portfolio video';
-    const frame=document.createElement('div');
-    frame.className='work-video-frame';
-    const iframe=document.createElement('iframe');
-    iframe.src='https://player.vimeo.com/video/'+encodeURIComponent(id)+'?autoplay=1&autopause=0&title=0&byline=0&portrait=0';
-    iframe.title=title;
-    iframe.allow='autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
-    iframe.referrerPolicy='strict-origin-when-cross-origin';
-    iframe.allowFullscreen=true;
-    iframe.loading='eager';
-    frame.appendChild(iframe);
-    card.appendChild(frame);
+// Local portfolio videos are hosted in this repository. Clicking a card starts playback with sound and controls.
+document.querySelectorAll('.work-video-card[data-local-video]').forEach(function(card){
+  const video = card.querySelector('video');
+  video.addEventListener('loadedmetadata', function(){
+    try { video.currentTime = 0.12; } catch(e) {}
+  }, {once:true});
+  card.addEventListener('click', function(){
+    if (card.classList.contains('is-playing')) return;
     card.classList.add('is-playing');
+    video.controls = true;
+    video.muted = false;
+    video.loop = false;
+    video.currentTime = 0;
+    video.play().catch(function(){ video.controls = true; });
   });
 });
 // Add your preferred contact email below before publishing. The form opens the visitor's email app with the inquiry pre-filled.
